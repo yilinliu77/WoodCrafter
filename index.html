@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="WoodCrafter is a method for functional design of wooden assemblies through joinery and physical reasoning. Explore interactive 3D designs, comparisons, and evaluation results.">
+  <meta name="author" content="Yilin Liu, Niladri Shekhar Dutt, Changjian Li, Niloy Mitra">
+  <title>WoodCrafter: Functional Design of Wooden Assemblies through Joinery and Physical Reasoning</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="viewer.css">
+  <script src="content.js" defer></script>
+  <script src="scores.js" defer></script>
+  <script src="comparisons.js" defer></script>
+  <script src="models.js" defer></script>
+  <script src="joints.js" defer></script>
+  <script src="insets.js" defer></script>
+  <script src="presentation.js" defer></script>
+  <script src="vendor/three-orbit.js" defer></script>
+  <script src="vendor/fflate.js" defer></script>
+  <script src="physics.js" defer></script>
+  <script src="physics-metadata.js" defer></script>
+  <script src="load-footprints.js" defer></script>
+  <script src="acceptance-checks.js" defer></script>
+  <script src="paper-utilization.js" defer></script>
+  <script src="viewer.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <a class="wordmark" href="#top" aria-label="WoodCrafter home"><span class="mark" aria-hidden="true">W</span> WoodCrafter</a>
+  <nav aria-label="Main navigation"><a href="#teaser">Teaser</a><a href="#gallery">Designs</a><a href="#comparison">Comparisons</a><a href="#editing">User edits</a><a href="#evaluation">Evaluation</a></nav>
+  <span class="header-note">Project page</span>
+</header>
+<main id="main">
+  <section class="hero shell" id="top">
+    <div class="hero-copy">
+      <h1>WoodCrafter: Functional<br>
+        Design of Wooden Assemblies
+        <span>through Joinery and<br>
+          Physical Reasoning</span>
+      </h1>
+      <ul class="project-authors" aria-label="Authors">
+        <li>Yilin Liu<sup>1</sup></li>
+        <li>Niladri Shekhar Dutt<sup>1</sup></li>
+        <li>Changjian Li<sup>2</sup></li>
+        <li>Niloy Mitra<sup>1,3</sup></li>
+      </ul>
+      <ul class="project-affiliations" aria-label="Affiliations">
+        <li><sup>1</sup> University College London, University of London</li>
+        <li><sup>2</sup> University of Edinburgh</li>
+        <li><sup>3</sup> Adobe Systems</li>
+      </ul>
+      <div class="project-resources">
+        <button type="button" class="button project-resource" disabled>arXiv <span>Coming soon</span></button>
+        <button type="button" class="button project-resource project-code" disabled>Code <span>Coming soon</span></button>
+      </div>
+      <p class="hero-description">An agent decides what to build. Joint and physics checks test whether it holds. Explore the designs, connections, repairs, and results of <strong>WoodCrafter</strong>.</p>
+      <div class="hero-actions"><a class="button primary" href="#gallery">Explore the designs <span aria-hidden="true">↗</span></a><a class="text-link" href="#teaser">From sketch to assembly <span aria-hidden="true">↓</span></a></div>
+    </div>
+    <figure class="hero-object"><div class="object-grid"></div><button class="hero-model-button" data-model-id="ours_sol__case06plyhand" aria-label="Open 3D viewer for the teaser Heart"><img src="assets/teaser/ours.png" alt="WoodCrafter’s heart-shaped wooden shelf with interlocking joinery" width="600" height="690"><span class="hero-model-hint">3D viewer <span aria-hidden="true">↗</span></span></button><figcaption><span class="figure-no">01 /</span> A sketch, made structural.<span class="object-caption">Bent-plywood Heart · delivered design</span></figcaption></figure>
+    <div class="hero-stats"><div><strong>86.7<span>%</span></strong><p>hidden loading scenarios passed</p></div><div><strong>150</strong><p>scenarios across three difficulties</p></div><div><strong>10</strong><p>tasks, each with a distinct design brief</p></div><a href="#evaluation">See how designs are tested <span aria-hidden="true">↗</span></a></div>
+  </section>
+
+  <section class="section shell" id="teaser">
+    <div class="section-heading"><div><p class="eyebrow">01 / From intention to assembly</p><h2>A drawing becomes a functional design.</h2></div><p>A load-free brief leaves the joints and usage to be resolved. Physics diagnostics guide repairs; new requests lead to targeted edits.</p></div>
+    <div class="teaser-flow">
+      <figure class="teaser-step"><div class="step-label"><span>01</span> The brief</div><button class="image-button" data-zoom="assets/teaser/drawing.jpg" data-caption="Design specification: bent-plywood heart shelf; wood joints, glued or dry. No loads are given."><img src="assets/teaser/drawing.jpg" alt="Hand-drawn heart-shaped shelving brief" loading="lazy"></button><figcaption>Bent plywood, wood joints.<br>No loads are given.</figcaption></figure>
+      <div class="teaser-step baseline-step"><div class="step-label"><span>02</span> Baselines</div><div class="baseline-pair"><figure><div class="figure-frame"><button class="image-button" data-model-id="viga__case06plyhand" aria-label="Open 3D viewer"><img src="assets/teaser/viga_h_plain.png" alt="VIGA heart shelf" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-id="viga__case06plyhand">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption><a class="citation-link" href="#ref-viga">VIGA</a> <span class="badge fail">0 / 15</span></figcaption></figure><figure><div class="figure-frame"><button class="image-button" data-model-id="astra_ultra__case06plyhand" aria-label="Open 3D viewer"><img src="assets/teaser/astra_h_plain.png" alt="GPT-Astra heart shelf" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-id="astra_ultra__case06plyhand">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>GPT-Astra 6 <span class="badge fail">3 / 15</span></figcaption></figure></div><p>Appearance alone misses<br>overloaded glue connections.</p></div>
+      <figure class="teaser-step"><div class="step-label"><span>03</span> WoodCrafter</div><div class="figure-frame"><button class="image-button" data-model-id="ours_sol__case06plyhand" aria-label="Open 3D viewer"><img src="assets/teaser/ours.png" alt="WoodCrafter’s delivered plywood heart shelf" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-id="ours_sol__case06plyhand">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption><span class="badge pass">11 / 15</span></figcaption></figure>
+      <figure class="teaser-step edit-step"><div class="step-label"><span>04</span> A sketch edit</div><div class="teaser-edit-images"><button class="image-button sketch" data-zoom="assets/teaser/edit_request_e3.jpg" data-caption="User sketch for the plant-ledge edit"><img src="assets/teaser/edit_request_e3.jpg" alt="Sketch requesting a plant ledge, raised shelf, and greater depth" loading="lazy"></button><div class="figure-frame"><button class="image-button" data-model-id="edit__case06_E3" aria-label="Open 3D viewer"><img src="assets/teaser/edit_e3.png" alt="Revised heart with changed parts highlighted green" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-id="edit__case06_E3">3D viewer <span aria-hidden="true">↗</span></button></div></div></div><figcaption>An edited plant ledge, higher shelf,<br>and 400 mm depth. <span class="badge pass">19 / 19 design tests</span></figcaption></figure>
+    </div>
+    <div class="teaser-bottom"><div><p class="eyebrow">Look closer</p><h3>The connection makes the difference.</h3><p>Insets show joint stress relative to capacity: blue is safe, red is overloaded. Glued and dry mechanisms are checked separately.</p><div class="utilization-legend"><span>0</span><i></i><span>≥ 1 · overloaded</span></div></div><div class="joint-insets" id="teaser-insets"></div></div>
+    <details class="note"><summary>About the teaser’s evaluation</summary><p>The plywood heart in this teaser is a separate design from the solid-wood Heart in the benchmark. Design tests are checks used while generating or editing a design. Benchmark results use 15 loading scenarios withheld until evaluation.</p></details>
+  </section>
+
+  <section class="section gallery-section" id="gallery"><div class="shell">
+    <div class="section-heading"><div><p class="eyebrow">02 / MakerBench</p><h2>Benchmark Design Gallery</h2></div><p>Rotate the delivered assemblies, pull their parts apart, and select individual boards. Open a connection below to inspect its mating surfaces.</p></div>
+    <div class="task-strip" id="task-strip" role="group" aria-label="Choose a design task"></div>
+    <div class="task-detail" id="task-detail" aria-live="polite"></div>
+    <details class="joint-details" open><summary>Detailed joint viewers <span id="joint-count"></span><span class="summary-hint">Select a connection to explore</span></summary><p class="fine">Each card opens a close-up of the connected parts. Rotate or separate them to inspect the joint, or show the full boards to locate it. Gold marks glued connections; blue marks unglued contact. The small locator image shows where the connection sits in the assembly.</p><div class="joint-grid" id="joint-grid"></div></details>
+  </div></section>
+
+  <section class="section shell" id="comparison">
+    <div class="section-heading"><div><p class="eyebrow">03 / Qualitative comparisons</p><h2>Beyond a plausible silhouette.</h2></div><p>Choose any of the ten benchmark cases to compare the delivered designs and their joint utilization across six methods.</p></div>
+    <div class="toolbar comparison-toolbar"><div class="segmented" id="compare-tasks" role="group" aria-label="Comparison task"></div><label>Show <select id="compare-view"><option value="plain">Delivered design</option><option value="utilization">Joint utilization</option></select></label></div>
+    <div class="comparison-grid" id="comparison-grid"></div>
+    <p class="fine">Joint utilization shows the highest-scoring connection with a validated result under the reference distributed load (M01). Utilization (η) is a capacity ratio. A value of 1 is the strength limit. Pass counts use all 15 hidden scenarios.</p>
+    <div class="subsection-heading"><p class="eyebrow">Physics-guided revisions</p><h3>Keep the loads. Repair the design.</h3><p>Physics checks identify weak regions for targeted changes. The counts below are design tests used during generation; hidden benchmark results are shown separately.</p></div>
+    <div class="revision-grid" id="revision-grid"></div>
+    <details class="checker-details"><summary>Why self-written checks miss failures <span aria-hidden="true">+</span></summary><div class="checker-content"><div><h3>Lowering the test load changes the question.</h3><p>On Grid, GPT-Sol reduces its storage test load after failure while leaving its design unchanged. WoodCrafter freezes the loads and repairs the geometry. At hidden scenario M01 (110 kg), the baseline’s glue utilization is 1.26; ours is 0.61.</p><div class="checker-images"><figure><div class="figure-frame"><button class="image-button" data-joint-id="comparison-case03-sol_tm" aria-label="Open the Grid joint utilization in 3D viewer"><img src="assets/checker_comparison/sol_full.png" alt="Token-matched GPT-Sol Grid design with failing regions highlighted" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-joint-id="comparison-case03-sol_tm">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>GPT-Sol · 8 / 15 benchmark</figcaption></figure><figure><div class="figure-frame"><button class="image-button" data-joint-id="comparison-case03-ours_sol" aria-label="Open the Grid joint utilization in 3D viewer"><img src="assets/checker_comparison/ours_full.png" alt="WoodCrafter Grid with repaired structure" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-joint-id="comparison-case03-ours_sol">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>WoodCrafter · 14 / 15 benchmark</figcaption></figure></div></div><div><h3>Checking wood alone misses opening joints.</h3><p>GPT-Astra merges glued nodes, masking a rebate that opens. A joint-resolved check detects utilization 1.56. WoodCrafter adds a knee brace to carry the load.</p><div class="checker-images"><figure><div class="figure-frame"><button class="image-button" data-joint-id="comparison-case03-astra_ultra" aria-label="Open the Grid joint utilization in 3D viewer"><img src="assets/checker_comparison/astra_corner_util.png" alt="Overloaded opening rebate in GPT-Astra design" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-joint-id="comparison-case03-astra_ultra">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>GPT-Astra · glue 1.56</figcaption></figure><figure><div class="figure-frame"><button class="image-button" data-joint-id="comparison-case03-ours_sol" aria-label="Open the Grid joint utilization in 3D viewer"><img src="assets/checker_comparison/ours_corner_util.png" alt="WoodCrafter knee brace joint utilization" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-joint-id="comparison-case03-ours_sol">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>Ours · corner 0.14, knee 0.61</figcaption></figure></div></div></div></details>
+  </section>
+
+  <section class="section edit-section" id="editing"><div class="shell">
+    <div class="section-heading"><div><p class="eyebrow">04 / User-guided changes</p><h2>New intentions. Targeted revisions.</h2></div><p>All 21 requests, shown together: each request, its starting design, revised design, and design-test result.</p></div>
+    <div class="edit-gallery" id="edit-gallery"></div>
+    <p class="fine">19 of 21 edits pass every design test. Two remain incomplete: the Face out handhold edit does not model lifting (12/13 checks passed), and a software error stops the shorter Corner edit (13/14). These checks are used during editing and differ from the hidden benchmark scenarios. Changed parts are highlighted in blue.</p>
+  </div></section>
+
+  <section class="section shell" id="evaluation">
+    <div class="section-heading"><div><p class="eyebrow">05 / Quantitative evaluation</p><h2>Measured under hidden loads.</h2></div><p>Ten tasks × 15 scenarios. Five simple, five medium, and five difficult tests per design, unseen during generation.</p></div>
+    <div class="results-summary"><div id="physics-bars" class="physics-bars"></div><figure class="curve-figure"><button class="image-button" data-zoom="assets/teaser/curve.png" data-caption="Pass rate versus API cost as designs and baseline outputs are refined."><img src="assets/teaser/curve.png" alt="Hidden-scenario pass rate versus API cost" loading="lazy"></button><figcaption>Pass rate versus API cost during design refinement</figcaption></figure></div>
+    <div class="table-heading"><h3>Main comparison</h3><a class="text-link" href="results.json" download="woodcrafter-reported-results.json">Download reported scores <span aria-hidden="true">↓</span></a></div><div class="table-scroll" id="main-table"></div>
+    <p class="fine">Geometry measures valid solids; Rigid measures stability under self-weight. Physics is the pass rate over 150 hidden loading scenarios. Tokens count model input and output, including reused input; USD is API cost; Wood is material volume in dm³. Visual is a blind similarity and appearance score from 1 to 10. <a class="citation-link" href="#ref-articraft">Articraft</a> tokens and API cost are approximated from its recorded total token count.</p>
+    <div class="additional-tables"><div><h3>Physics model ablation</h3><div class="table-scroll" id="ablation-table"></div></div><div><h3>Additional baseline models</h3><div class="table-scroll" id="additional-table"></div></div></div>
+    <div class="difficulty-section"><div><p class="eyebrow">The gap grows under difficult loads</p><h3>68% of difficult scenarios passed.</h3><p>WoodCrafter passes 34 of 50 difficult scenarios, compared with at most 24% for the GPT-based simulator baselines.</p><p>In 266 of 286 comparisons where a baseline fails and WoodCrafter passes, the failure is in a glued joint. The boards use only a fifth of their strength at the median, while glue loaded across the grain carries 2.6× its capacity.</p></div><div class="table-scroll" id="difficulty-table"></div></div>
+    <details class="protocol"><summary>How the designs are tested</summary><div><p>Each design starts from a reference image, size limits, C24 structural softwood, allowed wood joints and a room layout. After generation, 15 previously unseen loading scenarios test valid geometry, stability under self-weight, wood strength along and across the grain, connection strength, deflection, sliding and tipping. Finite element analysis, which predicts stresses and movement under load, uses <a class="citation-link" href="#ref-calculix">CalculiX</a>.</p><p>The simulations use the generated designs, with geometry preparation where needed for analysis. S, M and D mean simple, medium and difficult loading scenarios.</p></div></details>
+  </section>
+
+  <section class="section limitations-section"><div class="shell"><div class="section-heading"><div><p class="eyebrow">06 / Failure cases</p><h2>Where the method still falls short.</h2></div><p>Passing self-chosen tests does not guarantee success under unseen use. The mesh used in simulation can also affect the predicted stresses.</p></div><div class="failure-grid"><article><div class="failure-images"><figure><div class="figure-frame"><button class="image-button" data-model-view-direction="0.38,1,0.3" data-model-id="ours_sol__case06" aria-label="Open first-run Heart in 3D viewer"><img src="assets/failure_cases/heart.png" alt="First-run C24 Heart design" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-view-direction="0.38,1,0.3" data-model-id="ours_sol__case06">3D viewer <span aria-hidden="true">↗</span></button></div></div></figure><figure><div class="figure-frame"><button class="image-button" data-joint-id="failure_heart_slot" aria-label="Open the local Heart failure joint in 3D viewer"><img src="assets/failure_cases/joint.png" alt="Stress spike at a curved slotted joint" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-joint-id="failure_heart_slot">3D viewer <span aria-hidden="true">↗</span></button></div></div></figure></div><h3>Curved slots and meshing artifacts</h3><p>Meshing the curved slots can introduce tiny overlaps and artificially high predicted stresses. This is a different Heart design from those in the gallery and plywood teaser.</p></article><article><div class="failure-images"><figure><div class="figure-frame"><button class="image-button" data-model-view-direction="1,0.55,0.28" data-model-id="ours_sol__case01" aria-label="Open Tree in 3D viewer"><img src="assets/failure_cases/tree_ours.png" alt="Tree under its self-test push" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-view-direction="1,0.55,0.28" data-model-id="ours_sol__case01">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>Self-test push · holds</figcaption></figure><figure><div class="figure-frame"><button class="image-button" data-model-view-direction="1,0.55,0.28" data-model-id="ours_sol__case01" data-model-scenario="D03" aria-label="Open Tree in 3D viewer"><img src="assets/failure_cases/tree_d03.png" alt="Tree tipping under a hidden pull" loading="lazy"></button><div class="figure-overlay-actions"><button class="model-link figure-overlay" data-model-view-direction="1,0.55,0.28" data-model-id="ours_sol__case01" data-model-scenario="D03">3D viewer <span aria-hidden="true">↗</span></button></div></div><figcaption>Hidden pull · tips</figcaption></figure></div><h3>Unseen loads reveal residual weaknesses</h3><p>A push on full shelves keeps the Tree’s center of pressure inside its base. A hidden pull on front-loaded shelves tips it. The delivered design passes 11 of the 15 hidden scenarios.</p></article></div></div></section>
+  <section class="section shell references-section" id="references" aria-labelledby="references-title">
+    <h2 id="references-title">References</h2>
+    <ol class="reference-list">
+      <li id="ref-viga"><strong>VIGA.</strong> Yin et al. <cite><a href="https://link.springer.com/chapter/10.1007/978-3-032-37464-6_30" target="_blank" rel="noopener noreferrer">Vision-as-Inverse-Graphics Agent via Interleaved Multimodal Reasoning</a></cite>. ECCV, 2026, pp. 557–575.</li>
+      <li id="ref-articraft"><strong>Articraft.</strong> Zhou et al. <cite><a href="https://arxiv.org/abs/2605.15187" target="_blank" rel="noopener noreferrer">Articraft: An Agentic System for Scalable Articulated 3D Asset Generation</a></cite>. NeurIPS, 2026. arXiv:2605.15187.</li>
+      <li id="ref-procedura"><strong>Procedura.</strong> Lin et al. <cite><a href="https://arxiv.org/abs/2608.26238" target="_blank" rel="noopener noreferrer">Procedura: Agentic 3D Modeling with Procedural Control</a></cite>. 2026. arXiv:2608.26238.</li>
+      <li id="ref-calculix"><strong>CalculiX.</strong> Guido Dhondt. <cite><a href="https://www.dhondt.de/" target="_blank" rel="noopener noreferrer">CalculiX CrunchiX (ccx): finite element solver and documentation</a></cite>.</li>
+    </ol>
+  </section>
+</main>
+<footer class="shell"><a class="wordmark" href="#top"><span class="mark" aria-hidden="true">W</span> WoodCrafter</a><p>Functional Design of Wooden Assemblies through Joinery and Physical Reasoning</p><a class="text-link" href="#top">Back to top ↑</a></footer>
+<dialog id="lightbox" aria-labelledby="lightbox-caption"><button id="lightbox-close" class="lightbox-close" aria-label="Close enlarged image">×</button><img id="lightbox-image" alt=""><p id="lightbox-caption"></p></dialog>
+<dialog id="model-dialog" class="model-dialog" aria-labelledby="model-dialog-title"><div class="model-dialog-heading"><div><p id="model-dialog-eyebrow" class="eyebrow">Interactive assembly</p><h2 id="model-dialog-title">3D viewer</h2><p id="model-dialog-description"></p></div><button id="model-dialog-close" class="model-dialog-close" aria-label="Close 3D viewer">×</button></div><div id="joint-dialog-reference" class="joint-dialog-reference" hidden></div><div id="model-dialog-viewer" class="model-dialog-viewer"></div><p id="model-dialog-note" class="model-source-note">Inspect each board and its joint cuts. Exploded views separate parts for inspection; the physical results use the assembled design.</p></dialog>
+<noscript><p class="noscript">Enable JavaScript to use the design galleries and score explorer. The teaser and explanatory sections remain available above.</p></noscript>
+</body></html>
